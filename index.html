@@ -1,0 +1,2433 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pollution & Its Management — Final Revision</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&family=Bebas+Neue&family=IBM+Plex+Sans:wght@400;500;700&display=swap");
+
+      :root {
+        --bg: #0e0e0b;
+        --surface: #161612;
+        --surface2: #1c1c17;
+        --border: #2a2a22;
+        --accent: #c8f04a;
+        --accent2: #f4a422;
+        --accent3: #5bc8af;
+        --accent4: #e05c3a;
+        --text: #ddddd0;
+        --muted: #6b6b58;
+        --m1: #7eb8e8;
+        --m2: #c8f04a;
+        --m3: #f4a422;
+        --m4: #5bc8af;
+        --m5: #e05c3a;
+        --m6: #c084fc;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: "IBM Plex Sans", sans-serif;
+        font-size: 13px;
+        line-height: 1.65;
+        padding: 28px 24px;
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+
+      /* HEADER */
+      .header {
+        margin-bottom: 36px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .header-eyebrow {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .header h1 {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 52px;
+        letter-spacing: 2px;
+        color: var(--accent);
+        line-height: 1;
+      }
+
+      .header-sub {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 11px;
+        color: var(--muted);
+        margin-top: 4px;
+      }
+
+      /* STRATEGY */
+      .strategy {
+        background: var(--surface2);
+        border: 1px solid var(--accent);
+        border-left: 5px solid var(--accent);
+        padding: 18px 20px;
+        margin-bottom: 36px;
+        border-radius: 2px;
+      }
+
+      .strategy h3 {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 20px;
+        color: var(--accent);
+        letter-spacing: 1px;
+        margin-bottom: 10px;
+      }
+
+      .strategy p {
+        color: #aaa;
+        line-height: 1.9;
+        margin-bottom: 10px;
+      }
+      .strategy strong {
+        color: var(--text);
+      }
+
+      .pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 12px;
+      }
+      .pill {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 10px;
+        font-weight: 700;
+        padding: 4px 12px;
+        border-radius: 2px;
+        letter-spacing: 0.5px;
+      }
+
+      /* NUMERICAL QUICK REF */
+      .num-box {
+        background: var(--surface2);
+        border: 1px solid var(--m2);
+        border-left: 5px solid var(--m2);
+        padding: 18px 20px;
+        margin-bottom: 36px;
+        border-radius: 2px;
+      }
+
+      .num-box h3 {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 20px;
+        color: var(--m2);
+        letter-spacing: 1px;
+        margin-bottom: 14px;
+      }
+
+      .formula-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 10px;
+      }
+
+      .formula-item {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 2px;
+        padding: 10px 12px;
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 10px;
+        align-items: start;
+      }
+
+      .formula-eq {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--m2);
+        white-space: nowrap;
+        padding-top: 1px;
+        min-width: 130px;
+      }
+
+      .formula-desc {
+        color: #999;
+        font-size: 12px;
+      }
+
+      /* MODULE SECTIONS */
+      .mod-section {
+        margin-bottom: 44px;
+        border: 1px solid var(--border);
+        border-radius: 3px;
+        overflow: hidden;
+      }
+
+      .mod-header {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 16px 22px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .mod-number {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 32px;
+        letter-spacing: 1px;
+        line-height: 1;
+        padding: 4px 14px 4px;
+        border-radius: 2px;
+        color: #000;
+      }
+
+      .mod-info {
+        flex: 1;
+      }
+      .mod-title {
+        font-family: "IBM Plex Sans", sans-serif;
+        font-weight: 700;
+        font-size: 14px;
+      }
+
+      .mod-meta {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 10px;
+        color: var(--muted);
+        margin-top: 2px;
+        letter-spacing: 0.5px;
+      }
+
+      .mod-tags {
+        display: flex;
+        gap: 6px;
+        margin-left: auto;
+      }
+      .tag {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 10px;
+        padding: 2px 8px;
+        border-radius: 2px;
+        border: 1px solid;
+        font-weight: 700;
+      }
+
+      .mod-body {
+        padding: 22px;
+        display: grid;
+        gap: 22px;
+      }
+
+      /* BLOCKS */
+      .block {
+        border: 1px solid var(--border);
+        border-radius: 2px;
+        overflow: hidden;
+      }
+
+      .block-label {
+        padding: 7px 14px;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        background: var(--surface2);
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+      }
+
+      .block-content {
+        padding: 16px;
+      }
+
+      /* DEFINITIONS */
+      .def-grid {
+        display: grid;
+        gap: 8px;
+      }
+
+      .def-item {
+        display: grid;
+        grid-template-columns: 200px 1fr;
+        gap: 12px;
+        padding: 9px 12px;
+        background: var(--surface2);
+        border-radius: 2px;
+        border-left: 3px solid var(--border);
+      }
+
+      .def-term {
+        font-weight: 700;
+        font-size: 12px;
+        color: var(--text);
+      }
+
+      .def-val {
+        color: #999;
+        font-size: 12px;
+      }
+
+      /* 5M SKELETONS */
+      .five-block {
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        border-radius: 2px;
+        padding: 13px 15px;
+        margin-bottom: 10px;
+      }
+
+      .five-block:last-child {
+        margin-bottom: 0;
+      }
+
+      .five-title {
+        font-weight: 700;
+        font-size: 12px;
+        color: var(--text);
+        margin-bottom: 9px;
+        padding-bottom: 7px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .bullets {
+        list-style: none;
+        display: grid;
+        gap: 5px;
+      }
+      .bullets li {
+        font-size: 12px;
+        color: #aaa;
+        padding-left: 16px;
+        position: relative;
+      }
+      .bullets li::before {
+        content: "›";
+        position: absolute;
+        left: 0;
+        color: var(--accent);
+        font-weight: 700;
+      }
+
+      /* 10M CARDS */
+      .topic-card {
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        border-radius: 2px;
+        padding: 16px;
+        margin-bottom: 12px;
+      }
+
+      .topic-card:last-child {
+        margin-bottom: 0;
+      }
+
+      .topic-title {
+        font-family: "IBM Plex Sans", sans-serif;
+        font-weight: 700;
+        font-size: 13px;
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .star {
+        color: var(--accent2);
+      }
+      .likely {
+        font-size: 10px;
+        font-family: "IBM Plex Mono", monospace;
+        font-weight: 400;
+        opacity: 0.7;
+      }
+
+      .four-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+
+      .pt {
+        padding: 10px 12px;
+        border-radius: 2px;
+        font-size: 12px;
+        color: #aaa;
+      }
+
+      .pt-label {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        margin-bottom: 5px;
+        opacity: 0.65;
+      }
+
+      .pt-what {
+        background: #0d1117;
+        border-left: 3px solid var(--m1);
+      }
+      .pt-how {
+        background: #0d1117;
+        border-left: 3px solid var(--accent2);
+      }
+      .pt-why {
+        background: #0d1117;
+        border-left: 3px solid var(--accent4);
+      }
+      .pt-ex {
+        background: #0d1117;
+        border-left: 3px solid var(--accent);
+      }
+
+      /* PROCESS FLOW */
+      .flow {
+        display: flex;
+        gap: 0;
+        flex-wrap: wrap;
+        margin: 10px 0;
+      }
+
+      .flow-step {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        padding: 8px 12px;
+        font-size: 11px;
+        font-family: "IBM Plex Mono", monospace;
+        position: relative;
+        flex: 1;
+        min-width: 100px;
+        text-align: center;
+      }
+
+      .flow-step::after {
+        content: "→";
+        position: absolute;
+        right: -10px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--accent);
+        font-size: 14px;
+        z-index: 1;
+      }
+
+      .flow-step:last-child::after {
+        display: none;
+      }
+
+      .flow-step .step-name {
+        font-weight: 700;
+        color: var(--text);
+      }
+      .flow-step .step-eg {
+        color: var(--muted);
+        font-size: 10px;
+        margin-top: 2px;
+      }
+
+      /* compare table */
+      .ctable {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 11px;
+        margin-top: 8px;
+      }
+      .ctable th {
+        background: var(--surface);
+        padding: 7px 10px;
+        text-align: left;
+        font-weight: 700;
+        color: var(--muted);
+        border: 1px solid var(--border);
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 0.5px;
+      }
+      .ctable td {
+        padding: 6px 10px;
+        border: 1px solid var(--border);
+        color: #999;
+      }
+      .ctable tr:nth-child(even) td {
+        background: var(--surface2);
+      }
+
+      /* MODULE COLOR HELPERS */
+      .bg1 {
+        background: var(--m1);
+      }
+      .bg2 {
+        background: var(--m2);
+      }
+      .bg3 {
+        background: var(--m3);
+      }
+      .bg4 {
+        background: var(--m4);
+      }
+      .bg5 {
+        background: var(--m5);
+      }
+      .bg6 {
+        background: var(--m6);
+      }
+      .tc1 {
+        color: var(--m1);
+      }
+      .tc2 {
+        color: var(--m2);
+      }
+      .tc3 {
+        color: var(--m3);
+      }
+      .tc4 {
+        color: var(--m4);
+      }
+      .tc5 {
+        color: var(--m5);
+      }
+      .tc6 {
+        color: var(--m6);
+      }
+      .bc1 {
+        border-color: var(--m1) !important;
+      }
+      .bc2 {
+        border-color: var(--m2) !important;
+      }
+      .bc3 {
+        border-color: var(--m3) !important;
+      }
+      .bc4 {
+        border-color: var(--m4) !important;
+      }
+      .bc5 {
+        border-color: var(--m5) !important;
+      }
+      .bc6 {
+        border-color: var(--m6) !important;
+      }
+      .dl1 {
+        border-left-color: var(--m1) !important;
+      }
+      .dl2 {
+        border-left-color: var(--m2) !important;
+      }
+      .dl3 {
+        border-left-color: var(--m3) !important;
+      }
+      .dl4 {
+        border-left-color: var(--m4) !important;
+      }
+      .dl5 {
+        border-left-color: var(--m5) !important;
+      }
+      .dl6 {
+        border-left-color: var(--m6) !important;
+      }
+
+      /* FOOTER */
+      .footer {
+        margin-top: 40px;
+        padding: 20px;
+        border: 1px solid var(--accent);
+        border-radius: 2px;
+        text-align: center;
+        background: var(--surface2);
+      }
+
+      .footer-title {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 28px;
+        letter-spacing: 2px;
+        color: var(--accent);
+        margin-bottom: 6px;
+      }
+
+      .footer-sub {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 11px;
+        color: var(--muted);
+      }
+
+      /* TABLET & SMALL DESKTOP RESPONSIVENESS */
+      @media (max-width: 900px) {
+        /* Stack the 10M four-grid cards earlier so the text doesn't get squished */
+        .four-grid {
+          grid-template-columns: 1fr;
+        }
+
+        /* Allow header elements to wrap if the screen gets too narrow */
+        .mod-header {
+          flex-wrap: wrap;
+        }
+        .mod-tags {
+          margin-left: 0;
+          margin-top: 8px;
+          width: 100%;
+        }
+      }
+
+      /* MOBILE RESPONSIVENESS */
+      @media (max-width: 640px) {
+        /* Reduce body padding to maximize screen real estate on phones */
+        body {
+          padding: 16px 12px;
+        }
+
+        .header h1 {
+          font-size: 34px;
+          line-height: 1.1;
+        }
+        .header-sub {
+          font-size: 10px;
+          line-height: 1.4;
+        }
+
+        .def-item {
+          grid-template-columns: 1fr;
+        }
+        .formula-grid {
+          grid-template-columns: 1fr;
+        }
+
+        /* Convert horizontal flow to vertical flow */
+        .flow {
+          flex-direction: column;
+          gap: 12px;
+        }
+        .flow-step::after {
+          content: "↓";
+          right: auto;
+          left: 50%;
+          bottom: -18px;
+          top: auto;
+          transform: translateX(-50%);
+        }
+
+        /* Force tables to become scrollable horizontally instead of breaking the layout */
+        .ctable {
+          display: block;
+          overflow-x: auto;
+          white-space: nowrap;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <div class="header-eyebrow">
+        Open Elective · Final Semester · Last Exam Ever
+      </div>
+      <h1>Pollution &amp; Its Management</h1>
+      <div class="header-sub">
+        Max L4 paper · Mod 3 + 4 + 5 for Section 3 · Read once now, once
+        tomorrow morning
+      </div>
+    </div>
+
+    <!-- STRATEGY -->
+    <div class="strategy">
+      <h3>⚡ Exam Strategy</h3>
+      <p>
+        <strong>Section 1 (2M × 5)</strong> — One question per mod, all 6 mods.
+        Pure definitions. Target 8–10 marks.<br />
+        <strong>Section 2 (5M × 4)</strong> — One per mod, do any 4. Skip
+        whichever mod you're weakest on. Numericals can appear here for Mod
+        2.<br />
+        <strong>Section 3 (10M × 3)</strong> — Questions from Mod 2–6, do any 3.
+        Primary targets: <strong>Mod 3, Mod 4, Mod 5.</strong> All three have
+        built-in process flow answers — they practically write themselves.
+      </p>
+      <p style="margin-bottom: 0">
+        <strong>Key insight:</strong> This paper maxes at L4. Nothing above
+        Apply/Analyze. No frameworks to memorize, no tricky evaluations. Every
+        10M answer = define → classify/list steps → explain each → one example.
+        That's it.
+      </p>
+      <div class="pills">
+        <span class="pill" style="background: var(--m3); color: #000"
+          >MOD 3 — FULL DEPTH</span
+        >
+        <span class="pill" style="background: var(--m4); color: #000"
+          >MOD 4 — FULL DEPTH</span
+        >
+        <span class="pill" style="background: var(--m5); color: #000"
+          >MOD 5 — FULL DEPTH</span
+        >
+        <span class="pill" style="background: var(--m2); color: #000"
+          >MOD 2 — DEFS + NUMERICALS + 5M</span
+        >
+        <span class="pill" style="background: var(--m1); color: #000"
+          >MOD 1 — DEFS ONLY</span
+        >
+        <span class="pill" style="background: var(--m6); color: #000"
+          >MOD 6 — DEFS ONLY</span
+        >
+      </div>
+    </div>
+
+    <!-- NUMERICALS QUICK REF -->
+    <div class="num-box">
+      <h3>📐 Numericals Quick Reference — Mod 2 Only</h3>
+      <p
+        style="
+          color: var(--muted);
+          font-family: &quot;IBM Plex Mono&quot;, monospace;
+          font-size: 11px;
+          margin-bottom: 14px;
+        "
+      >
+        All are plug-and-solve. No derivations. Just know the formula + what
+        each symbol means.
+      </p>
+      <div class="formula-grid">
+        <div class="formula-item">
+          <div class="formula-eq">P₁V₁ = P₂V₂</div>
+          <div class="formula-desc">
+            Boyle's Law — constant temperature, find new volume when pressure
+            changes
+          </div>
+        </div>
+        <div class="formula-item">
+          <div class="formula-eq">PV = nRT</div>
+          <div class="formula-desc">
+            Ideal Gas Law — R = 0.0821 L·atm/mol·K. Find moles: n = PV/RT
+          </div>
+        </div>
+        <div class="formula-item">
+          <div class="formula-eq">pH = pKa + log([S]/[A])</div>
+          <div class="formula-desc">
+            Henderson–Hasselbalch for buffer pH. [S] = salt concentration, [A] =
+            acid
+          </div>
+        </div>
+        <div class="formula-item">
+          <div class="formula-eq">A = εcl</div>
+          <div class="formula-desc">
+            Beer-Lambert Law — find concentration: c = A/(ε×l). A=absorbance,
+            ε=molar absorptivity, l=path length
+          </div>
+        </div>
+        <div class="formula-item">
+          <div class="formula-eq">ΔG = ΔH – TΔS</div>
+          <div class="formula-desc">
+            Gibbs Free Energy — if ΔG &lt; 0 → spontaneous. T in Kelvin (°C +
+            273)
+          </div>
+        </div>
+        <div class="formula-item">
+          <div class="formula-eq">Kc = [B]/[A]</div>
+          <div class="formula-desc">
+            Equilibrium constant — products over reactants at equilibrium
+          </div>
+        </div>
+        <div class="formula-item">
+          <div class="formula-eq">Ksp = s²</div>
+          <div class="formula-desc">
+            Solubility product — s = molar solubility. For AB ⇌ A⁺ + B⁻, Ksp = s
+            × s
+          </div>
+        </div>
+        <div class="formula-item">
+          <div class="formula-eq">C = kP</div>
+          <div class="formula-desc">
+            Henry's Law — gas solubility. k = Henry's constant, P = partial
+            pressure
+          </div>
+        </div>
+        <div class="formula-item">
+          <div class="formula-eq">x/m = kP^(1/n)</div>
+          <div class="formula-desc">
+            Freundlich Adsorption Isotherm — x/m = amount adsorbed per unit mass
+          </div>
+        </div>
+        <div class="formula-item">
+          <div class="formula-eq">η = τ/γ</div>
+          <div class="formula-desc">
+            Viscosity — shear stress (τ) divided by velocity gradient (γ).
+            Units: Pa·s
+          </div>
+        </div>
+        <div class="formula-item">
+          <div class="formula-eq">ρ = m/V</div>
+          <div class="formula-desc">
+            Density — mass divided by volume. g/cm³ or kg/m³
+          </div>
+        </div>
+        <div class="formula-item">
+          <div class="formula-eq">K = °C + 273</div>
+          <div class="formula-desc">
+            Temperature conversion to Kelvin. Always convert before using in gas
+            law formulas
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MOD 1 -->
+    <div class="mod-section bc1">
+      <div class="mod-header" style="background: #080d12">
+        <span class="mod-number bg1">01</span>
+        <div class="mod-info">
+          <div class="mod-title tc1">
+            Fundamentals of Pollution &amp; Impact on Environment
+          </div>
+          <div class="mod-meta">
+            L1, L2 · NEVER SECTION 3 · definitions only
+          </div>
+        </div>
+        <div class="mod-tags">
+          <span class="tag" style="color: var(--m1); border-color: var(--m1)"
+            >2M only</span
+          >
+        </div>
+      </div>
+      <div class="mod-body">
+        <div class="block bc1">
+          <div class="block-label">
+            <span class="dot" style="background: var(--m1)"></span>2 MARK
+            DEFINITIONS
+          </div>
+          <div class="block-content">
+            <div class="def-grid">
+              <div class="def-item dl1">
+                <span class="def-term">Air Pollution</span
+                ><span class="def-val"
+                  >Presence of harmful substances (gases, particles) in
+                  atmosphere at concentrations that harm humans, animals,
+                  plants, or materials. Sources: vehicles, industries,
+                  burning.</span
+                >
+              </div>
+              <div class="def-item dl1">
+                <span class="def-term">Thermal Pollution</span
+                ><span class="def-val"
+                  >Degradation of water quality by raising or lowering
+                  temperature of natural water bodies. Caused by power plant
+                  cooling water discharge. Reduces dissolved oxygen, harms
+                  aquatic life.</span
+                >
+              </div>
+              <div class="def-item dl1">
+                <span class="def-term">Marine Pollution</span
+                ><span class="def-val"
+                  >Contamination of oceans and seas by chemicals, industrial
+                  waste, oil spills, plastic. Harms marine ecosystems and enters
+                  food chain through bioaccumulation.</span
+                >
+              </div>
+              <div class="def-item dl1">
+                <span class="def-term">Noise Pollution</span
+                ><span class="def-val"
+                  >Excessive or harmful levels of sound in environment. Sources:
+                  traffic, industries, construction. Effects: hearing loss,
+                  stress, sleep disturbance, cardiovascular issues.</span
+                >
+              </div>
+              <div class="def-item dl1">
+                <span class="def-term">Water Pollutants</span
+                ><span class="def-val"
+                  >Two types: (1) Point source — discharge from specific
+                  location (factory pipe). (2) Non-point source — diffuse runoff
+                  (agricultural runoff, urban stormwater).</span
+                >
+              </div>
+              <div class="def-item dl1">
+                <span class="def-term">Ozone Layer</span
+                ><span class="def-val"
+                  >Layer of O₃ in stratosphere (15–35 km altitude) that absorbs
+                  harmful UV radiation. Depleted by CFCs, HCFCs, halons.
+                  Depletion causes increased UV reaching Earth → skin cancer,
+                  crop damage.</span
+                >
+              </div>
+              <div class="def-item dl1">
+                <span class="def-term">Biosphere</span
+                ><span class="def-val"
+                  >Zone of Earth where life exists — includes lithosphere
+                  (land), hydrosphere (water), atmosphere (air). All living
+                  organisms and their environment as an integrated system.</span
+                >
+              </div>
+              <div class="def-item dl1">
+                <span class="def-term">Nutrient Cycle</span
+                ><span class="def-val"
+                  >Cyclic movement of nutrients (nitrogen, carbon, phosphorus)
+                  through biotic and abiotic components of ecosystem. Maintains
+                  ecological balance. Disruption by pollution causes
+                  eutrophication.</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MOD 2 -->
+    <div class="mod-section bc2">
+      <div class="mod-header" style="background: #0e1208">
+        <span class="mod-number bg2" style="color: #000">02</span>
+        <div class="mod-info">
+          <div class="mod-title tc2">Environmental Chemistry</div>
+          <div class="mod-meta">
+            L1, L2, L3 · Numericals here · 2M + 5M + backup 10M
+          </div>
+        </div>
+        <div class="mod-tags">
+          <span class="tag" style="color: var(--m2); border-color: var(--m2)"
+            >2M</span
+          >
+          <span class="tag" style="color: var(--m2); border-color: var(--m2)"
+            >5M</span
+          >
+          <span class="tag" style="color: var(--m2); border-color: var(--m2)"
+            >Numericals</span
+          >
+        </div>
+      </div>
+      <div class="mod-body">
+        <div class="block bc2">
+          <div class="block-label">
+            <span class="dot" style="background: var(--m2)"></span>2 MARK
+            DEFINITIONS
+          </div>
+          <div class="block-content">
+            <div class="def-grid">
+              <div class="def-item dl2">
+                <span class="def-term">pH</span
+                ><span class="def-val"
+                  >Measure of hydrogen ion concentration. pH = –log[H⁺]. Scale
+                  0–14. Below 7 = acidic, above 7 = basic, 7 = neutral. Critical
+                  in water quality assessment.</span
+                >
+              </div>
+              <div class="def-item dl2">
+                <span class="def-term">Viscosity</span
+                ><span class="def-val"
+                  >Resistance of fluid to flow. Measured in Pa·s. η = shear
+                  stress / velocity gradient. Important in wastewater treatment
+                  — affects sedimentation and filtration rates.</span
+                >
+              </div>
+              <div class="def-item dl2">
+                <span class="def-term">Adsorption</span
+                ><span class="def-val"
+                  >Adhesion of molecules (gas/liquid) onto surface of solid.
+                  Example: activated carbon adsorbs pollutants from water.
+                  Surface phenomenon. Different from absorption (bulk
+                  process).</span
+                >
+              </div>
+              <div class="def-item dl2">
+                <span class="def-term">Absorption</span
+                ><span class="def-val"
+                  >Uptake of substance into bulk of another material (gas into
+                  liquid, liquid into solid). Volumetric process. Example: CO₂
+                  absorbed into water forming carbonic acid.</span
+                >
+              </div>
+              <div class="def-item dl2">
+                <span class="def-term">Chemical Equilibrium</span
+                ><span class="def-val"
+                  >State where rate of forward reaction equals rate of reverse
+                  reaction. Concentrations of reactants and products remain
+                  constant. Described by equilibrium constant Kc.</span
+                >
+              </div>
+              <div class="def-item dl2">
+                <span class="def-term">Colloids</span
+                ><span class="def-val"
+                  >Particles 1–1000 nm dispersed in medium. Don't settle by
+                  gravity. Examples: milk, fog, smoke. In water treatment,
+                  colloidal particles removed by coagulation-flocculation.</span
+                >
+              </div>
+              <div class="def-item dl2">
+                <span class="def-term">Boyle's Law</span
+                ><span class="def-val"
+                  >At constant temperature, pressure and volume of gas are
+                  inversely proportional. P₁V₁ = P₂V₂. Applied in understanding
+                  behavior of pollutant gases under pressure changes.</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="block bc2">
+          <div class="block-label">
+            <span class="dot" style="background: var(--m2)"></span>5 MARK
+            SKELETONS
+          </div>
+          <div class="block-content">
+            <div class="five-block">
+              <div class="five-title">Beer's Law and Lambert's Law</div>
+              <ul class="bullets">
+                <li>
+                  Lambert's Law: absorbance is proportional to path length
+                  through the medium (A ∝ l)
+                </li>
+                <li>
+                  Beer's Law: absorbance is proportional to concentration of
+                  absorbing species (A ∝ c)
+                </li>
+                <li>
+                  Combined Beer-Lambert Law: A = εcl where ε = molar
+                  absorptivity constant
+                </li>
+                <li>
+                  Application: colorimeter measures pollutant concentration in
+                  water samples — used in environmental monitoring
+                </li>
+                <li>
+                  Example: measuring nitrate concentration in wastewater using
+                  spectrophotometer at specific wavelength
+                </li>
+                <li>
+                  Limitation: only valid at low concentrations — high
+                  concentration causes deviation due to molecular interactions
+                </li>
+              </ul>
+            </div>
+            <div class="five-block">
+              <div class="five-title">Buffer Solutions and pH</div>
+              <ul class="bullets">
+                <li>
+                  Buffer = solution that resists change in pH when small amounts
+                  of acid or base are added
+                </li>
+                <li>
+                  Made of weak acid + its conjugate base (or weak base +
+                  conjugate acid)
+                </li>
+                <li>Henderson-Hasselbalch: pH = pKa + log([salt]/[acid])</li>
+                <li>
+                  Environmental importance: natural water bodies act as buffers
+                  — carbonate-bicarbonate system maintains pH 6–8
+                </li>
+                <li>
+                  Industrial wastewater often has extreme pH — must be
+                  buffered/neutralized before discharge to prevent ecosystem
+                  damage
+                </li>
+              </ul>
+            </div>
+            <div class="five-block">
+              <div class="five-title">Gibbs Energy and Spontaneity</div>
+              <ul class="bullets">
+                <li>
+                  ΔG = ΔH – TΔS — combines enthalpy and entropy to predict
+                  reaction spontaneity
+                </li>
+                <li>
+                  ΔG &lt; 0 → spontaneous (reaction proceeds without external
+                  energy)
+                </li>
+                <li>ΔG > 0 → non-spontaneous (requires energy input)</li>
+                <li>ΔG = 0 → system at equilibrium</li>
+                <li>
+                  Environmental application: determines feasibility of chemical
+                  treatment reactions in pollution remediation — whether a
+                  pollutant degradation reaction will occur naturally
+                </li>
+              </ul>
+            </div>
+            <div class="five-block">
+              <div class="five-title">
+                Adsorption vs Absorption — With Freundlich Isotherm
+              </div>
+              <ul class="bullets">
+                <li>
+                  Adsorption: surface phenomenon — molecules attach to surface
+                  of adsorbent. Physical (Van der Waals) or chemical
+                  (chemisorption)
+                </li>
+                <li>
+                  Absorption: bulk phenomenon — molecule enters interior of
+                  absorbing material
+                </li>
+                <li>
+                  Freundlich Isotherm: x/m = kP^(1/n) — empirical equation for
+                  adsorption equilibrium
+                </li>
+                <li>
+                  x/m = mass adsorbed per unit mass of adsorbent. k and n are
+                  empirical constants
+                </li>
+                <li>
+                  Application: activated carbon adsorption used in water
+                  treatment — removes organic pollutants, dyes, heavy metals
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MOD 3 -->
+    <div class="mod-section bc3">
+      <div class="mod-header" style="background: #140e05">
+        <span class="mod-number bg3" style="color: #000">03</span>
+        <div class="mod-info">
+          <div class="mod-title tc3">Solid and Hazardous Waste Management</div>
+          <div class="mod-meta">
+            L1, L2, L3 · SECTION 3 TARGET · process-based answers
+          </div>
+        </div>
+        <div class="mod-tags">
+          <span class="tag" style="color: var(--m3); border-color: var(--m3)"
+            >2M</span
+          >
+          <span class="tag" style="color: var(--m3); border-color: var(--m3)"
+            >5M</span
+          >
+          <span class="tag" style="color: var(--m3); border-color: var(--m3)"
+            >10M ✓</span
+          >
+        </div>
+      </div>
+      <div class="mod-body">
+        <div class="block bc3">
+          <div class="block-label">
+            <span class="dot" style="background: var(--m3)"></span>2 MARK
+            DEFINITIONS
+          </div>
+          <div class="block-content">
+            <div class="def-grid">
+              <div class="def-item dl3">
+                <span class="def-term">Solid Waste</span
+                ><span class="def-val"
+                  >Unwanted or discarded solid materials from domestic,
+                  industrial, commercial activities. Classified as: municipal
+                  (MSW), industrial, agricultural, biomedical, hazardous.</span
+                >
+              </div>
+              <div class="def-item dl3">
+                <span class="def-term">Composting</span
+                ><span class="def-val"
+                  >Biological decomposition of organic solid waste under aerobic
+                  conditions producing humus-like material (compost) used as
+                  soil conditioner. Reduces waste volume by 50–60%.</span
+                >
+              </div>
+              <div class="def-item dl3">
+                <span class="def-term">Hazardous Waste</span
+                ><span class="def-val"
+                  >Waste with properties that make it dangerous: toxic,
+                  flammable, corrosive, reactive. Sources: industries,
+                  hospitals, laboratories. Requires special handling, treatment,
+                  disposal.</span
+                >
+              </div>
+              <div class="def-item dl3">
+                <span class="def-term">Recycling</span
+                ><span class="def-val"
+                  >Processing used materials into new products to reduce raw
+                  material consumption, energy use, and waste. Types: primary
+                  (same product), secondary (different product), tertiary
+                  (chemical).</span
+                >
+              </div>
+              <div class="def-item dl3">
+                <span class="def-term">Biomedical Waste</span
+                ><span class="def-val"
+                  >Waste generated from hospitals, clinics, labs — includes
+                  sharps, body parts, cultures, blood-soaked materials. Requires
+                  color-coded segregation and special disposal (incineration,
+                  autoclaving).</span
+                >
+              </div>
+              <div class="def-item dl3">
+                <span class="def-term">Landfill</span
+                ><span class="def-val"
+                  >Engineered facility for controlled disposal of solid waste on
+                  land. Layers: bottom liner → waste → cover soil → top liner.
+                  Must prevent leachate and gas from contaminating
+                  groundwater.</span
+                >
+              </div>
+              <div class="def-item dl3">
+                <span class="def-term">Pyrolysis</span
+                ><span class="def-val"
+                  >Thermal decomposition of organic waste in absence of oxygen
+                  at high temperature (300–700°C). Products: char (solid), oil
+                  (liquid), syngas (gas). Reduces waste volume
+                  significantly.</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="block bc3">
+          <div class="block-label">
+            <span class="dot" style="background: var(--m3)"></span>5 MARK
+            SKELETONS
+          </div>
+          <div class="block-content">
+            <div class="five-block">
+              <div class="five-title">Methods of Solid Waste Disposal</div>
+              <ul class="bullets">
+                <li>
+                  Open dumping: crude, cheap but causes odor, disease,
+                  groundwater pollution — not recommended
+                </li>
+                <li>
+                  Sanitary landfill: engineered, lined, compacted, covered daily
+                  — reduces pollution, controlled gas/leachate collection
+                </li>
+                <li>
+                  Composting: biological aerobic decomposition of organic waste
+                  → compost for agriculture
+                </li>
+                <li>
+                  Incineration: high-temperature combustion — reduces volume by
+                  90%, generates energy but releases gases if uncontrolled
+                </li>
+                <li>
+                  Pyrolysis: thermal decomposition without oxygen → char + oil +
+                  gas products, no air pollution
+                </li>
+                <li>
+                  Recycling: recovers materials — paper, glass, metal, plastic —
+                  reduces raw material demand and waste volume
+                </li>
+              </ul>
+            </div>
+            <div class="five-block">
+              <div class="five-title">Vermiculture and Biogas from MSW</div>
+              <ul class="bullets">
+                <li>
+                  Vermiculture: using earthworms (Eisenia fetida) to decompose
+                  organic waste → vermicompost
+                </li>
+                <li>
+                  Richer in nutrients than regular compost — high NPK, microbial
+                  activity improves soil structure
+                </li>
+                <li>
+                  Biogas from MSW: anaerobic digestion of organic waste →
+                  methane (60%) + CO₂ (40%)
+                </li>
+                <li>
+                  Biogas process: collection of organic MSW → anaerobic digester
+                  → biogas extracted → used as fuel
+                </li>
+                <li>
+                  Remaining slurry = digestate, used as fertilizer — zero waste
+                  system
+                </li>
+                <li>
+                  Benefits: renewable energy from waste, reduces landfill
+                  burden, reduces GHG emissions
+                </li>
+              </ul>
+            </div>
+            <div class="five-block">
+              <div class="five-title">
+                Hazardous Waste Treatment and Management
+              </div>
+              <ul class="bullets">
+                <li>
+                  Identification: TCLP test — Toxicity Characteristic Leaching
+                  Procedure classifies as hazardous if leachate exceeds limits
+                </li>
+                <li>
+                  Minimization: reduce at source, substitute less hazardous
+                  materials, process modification
+                </li>
+                <li>
+                  Physical treatment: filtration, evaporation,
+                  solidification/stabilization
+                </li>
+                <li>
+                  Chemical treatment: neutralization, oxidation/reduction,
+                  precipitation of heavy metals
+                </li>
+                <li>
+                  Biological treatment: bioremediation for organic hazardous
+                  compounds using microorganisms
+                </li>
+                <li>
+                  Disposal: deep well injection, secure landfill with triple
+                  liner, incineration in high-temperature kilns
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="block bc3">
+          <div class="block-label">
+            <span class="dot" style="background: var(--m3)"></span>10 MARK
+            SKELETONS — SECTION 3
+          </div>
+          <div class="block-content">
+            <div class="topic-card">
+              <div class="topic-title">
+                <span class="star">★</span> Solid Waste Management Process in
+                Detail <span class="likely tc3">(MOST LIKELY)</span>
+              </div>
+              <div class="four-grid">
+                <div class="pt pt-what">
+                  <div class="pt-label">WHAT</div>
+                  Solid waste management = systematic control of generation,
+                  storage, collection, transport, treatment, and disposal of
+                  solid waste. Aim: protect public health, environment, and
+                  conserve resources. Includes MSW, industrial, biomedical, and
+                  hazardous waste streams.
+                </div>
+                <div class="pt pt-how">
+                  <div class="pt-label">STAGES IN ORDER</div>
+                  1. Generation → 2. Segregation at source (wet/dry/hazardous) →
+                  3. Storage (bins, containers) → 4. Collection (door-to-door,
+                  community bins) → 5. Transport (compactor trucks) → 6.
+                  Processing (composting, recycling, biogas, pyrolysis) → 7.
+                  Final disposal (sanitary landfill for residuals)
+                </div>
+                <div class="pt pt-why">
+                  <div class="pt-label">LANDFILL DESIGN DETAILS</div>
+                  Site selection criteria: distance from habitation, soil
+                  permeability, groundwater depth, access roads. Components:
+                  bottom HDPE liner → leachate collection pipes → waste layers
+                  compacted daily → intermediate soil cover → gas extraction
+                  pipes → final cover + vegetation. Leachate treated before
+                  discharge.
+                </div>
+                <div class="pt pt-ex">
+                  <div class="pt-label">MSW RULES 2000 + EXAMPLES</div>
+                  Municipal Solid Waste Rules 2000: local bodies responsible for
+                  collection, segregation, processing. Mandates
+                  composting/vermicomposting for biodegradable waste. Example:
+                  Pune's decentralized composting model, Indore ranked #1 in
+                  Swachh Survekshan for integrated SWM. Conclusion: integrated
+                  SWM combining reduce-reuse-recycle with engineered disposal is
+                  essential for sustainable waste management.
+                </div>
+              </div>
+            </div>
+            <div class="topic-card">
+              <div class="topic-title">
+                <span class="star">★</span> Landfill Planning, Design and
+                Operational Practices
+                <span class="likely tc3">(VERY LIKELY)</span>
+              </div>
+              <div class="four-grid">
+                <div class="pt pt-what">
+                  <div class="pt-label">WHAT</div>
+                  Sanitary landfill = engineered solid waste disposal facility
+                  designed to minimize environmental impact through controlled
+                  containment of waste. Alternative to open dumping. Required by
+                  MSW Rules for all urban local bodies.
+                </div>
+                <div class="pt pt-how">
+                  <div class="pt-label">PLANNING AND DESIGN</div>
+                  Site investigation: geological survey, hydrogeological study,
+                  soil permeability testing, environmental impact assessment.
+                  Design: cell-based layout, composite liner system (clay + HDPE
+                  geomembrane), leachate collection and treatment system,
+                  landfill gas extraction system (LFG → electricity), stormwater
+                  drainage, access roads, fencing.
+                </div>
+                <div class="pt pt-why">
+                  <div class="pt-label">OPERATIONAL PRACTICES</div>
+                  Daily: spread and compact waste in 2–3m cells, cover with 15cm
+                  soil daily to reduce odor and vectors. Weekly: inspect liner
+                  integrity, monitor leachate levels and quality. Monthly: gas
+                  pressure monitoring, groundwater sampling from monitoring
+                  wells. Closure: 60cm final cover, revegetation, 30-year
+                  post-closure monitoring.
+                </div>
+                <div class="pt pt-ex">
+                  <div class="pt-label">QUALITY CONTROL + EXAMPLE</div>
+                  Leachate parameters monitored: BOD, COD, heavy metals,
+                  ammonia. LFG monitored: methane content, flow rate. Example:
+                  Deonar landfill Mumbai — uncontrolled legacy site, fires from
+                  uncontrolled methane. Modern engineered landfills like
+                  Mavallipura Bangalore use LFG-to-energy systems. Conclusion:
+                  proper landfill design prevents groundwater contamination and
+                  recovers energy from waste.
+                </div>
+              </div>
+            </div>
+            <div class="topic-card">
+              <div class="topic-title">
+                <span class="star">★</span> Biomedical Waste Categories and
+                Management
+              </div>
+              <div class="four-grid">
+                <div class="pt pt-what">
+                  <div class="pt-label">WHAT</div>
+                  Biomedical waste = infectious, potentially infectious, and
+                  non-infectious waste from healthcare facilities. Regulated by
+                  Biomedical Waste Management Rules 2016. Improper disposal
+                  causes disease transmission, environmental contamination,
+                  needle-stick injuries to waste workers.
+                </div>
+                <div class="pt pt-how">
+                  <div class="pt-label">CATEGORIES AND COLOR CODING</div>
+                  Yellow bag: anatomical waste, soiled items, expired medicines,
+                  chemical waste → incineration or deep burial. Red bag:
+                  recyclable contaminated plastic (IV tubes, syringes without
+                  needles) → autoclaving + shredding. White/translucent: sharps
+                  (needles, blades, scalpels) → puncture-proof containers →
+                  encapsulation. Blue box: glassware, metallic items →
+                  autoclaving + mutilation.
+                </div>
+                <div class="pt pt-why">
+                  <div class="pt-label">TREATMENT METHODS</div>
+                  Incineration: high-temp (850–1050°C) destroys pathogens,
+                  reduces volume 90% — for anatomical and highly infectious
+                  waste. Autoclaving: steam sterilization at 121°C, 15 psi — for
+                  plastics and recyclables. Chemical disinfection: sodium
+                  hypochlorite for liquid waste. Microwave treatment:
+                  alternative to autoclaving for some categories. Secure
+                  landfill: for chemotherapy waste and heavy metals.
+                </div>
+                <div class="pt pt-ex">
+                  <div class="pt-label">RULES + EXAMPLE</div>
+                  BMW Rules 2016: every healthcare facility must have trained
+                  waste management officer, bar-coded bags tracked to treatment
+                  facility, annual report to State Pollution Control Board.
+                  Example: COVID-19 pandemic generated massive biomedical waste
+                  — India's CPCB issued special guidelines for PPE kit disposal
+                  via incineration. Conclusion: color-coded segregation at
+                  source is the foundation of safe biomedical waste management.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MOD 4 -->
+    <div class="mod-section bc4">
+      <div class="mod-header" style="background: #050f0d">
+        <span class="mod-number bg4" style="color: #000">04</span>
+        <div class="mod-info">
+          <div class="mod-title tc4">Water &amp; Wastewater Treatment</div>
+          <div class="mod-meta">
+            L1, L2, L3 · SECTION 3 SAFEST BET · process flow answers
+          </div>
+        </div>
+        <div class="mod-tags">
+          <span class="tag" style="color: var(--m4); border-color: var(--m4)"
+            >2M</span
+          >
+          <span class="tag" style="color: var(--m4); border-color: var(--m4)"
+            >5M</span
+          >
+          <span class="tag" style="color: var(--m4); border-color: var(--m4)"
+            >10M ✓</span
+          >
+        </div>
+      </div>
+      <div class="mod-body">
+        <div class="block bc4">
+          <div class="block-label">
+            <span class="dot" style="background: var(--m4)"></span>THE TREATMENT
+            FLOW — MEMORIZE THIS FIRST
+          </div>
+          <div class="block-content">
+            <div class="flow">
+              <div class="flow-step" style="border-color: var(--m4)">
+                <div class="step-name">Preliminary</div>
+                <div class="step-eg">Screens + Grit Chambers</div>
+              </div>
+              <div class="flow-step" style="border-color: var(--m4)">
+                <div class="step-name">Primary</div>
+                <div class="step-eg">Sedimentation, Septic/Imhoff Tank</div>
+              </div>
+              <div class="flow-step" style="border-color: var(--m4)">
+                <div class="step-name">Secondary</div>
+                <div class="step-eg">
+                  ASP, Trickling Filter, Oxidation Pond, UASB
+                </div>
+              </div>
+              <div class="flow-step" style="border-color: var(--m4)">
+                <div class="step-name">Tertiary</div>
+                <div class="step-eg">
+                  Adsorption, RO, Ion Exchange, Electrolysis
+                </div>
+              </div>
+              <div class="flow-step" style="border-color: var(--m4)">
+                <div class="step-name">Sludge</div>
+                <div class="step-eg">Thickening → Digestion → Disposal</div>
+              </div>
+            </div>
+            <p
+              style="
+                color: var(--muted);
+                font-family: &quot;IBM Plex Mono&quot;, monospace;
+                font-size: 10px;
+                margin-top: 8px;
+              "
+            >
+              This one flow answers 80% of Mod 4 questions. Know what happens at
+              each stage and you're covered.
+            </p>
+          </div>
+        </div>
+        <div class="block bc4">
+          <div class="block-label">
+            <span class="dot" style="background: var(--m4)"></span>2 MARK
+            DEFINITIONS
+          </div>
+          <div class="block-content">
+            <div class="def-grid">
+              <div class="def-item dl4">
+                <span class="def-term">Wastewater</span
+                ><span class="def-val"
+                  >Water contaminated by domestic, industrial, agricultural use.
+                  Contains physical (suspended solids), chemical (BOD,
+                  nutrients), biological (pathogens) pollutants.</span
+                >
+              </div>
+              <div class="def-item dl4">
+                <span class="def-term">Sedimentation</span
+                ><span class="def-val"
+                  >Gravity settling of suspended particles in wastewater.
+                  Primary sedimentation removes 60% SS and 30% BOD.
+                  Sedimentation tanks: horizontal flow (rectangular) or radial
+                  flow (circular clarifiers).</span
+                >
+              </div>
+              <div class="def-item dl4">
+                <span class="def-term">Coagulation</span
+                ><span class="def-val"
+                  >Addition of chemicals (alum, ferric chloride) to destabilize
+                  colloidal particles, allowing them to clump (flocculate) and
+                  settle. Essential for removal of colloidal turbidity.</span
+                >
+              </div>
+              <div class="def-item dl4">
+                <span class="def-term">Disinfection</span
+                ><span class="def-val"
+                  >Destruction of pathogenic microorganisms. Methods:
+                  chlorination (most common), UV irradiation, ozonation. Final
+                  step before treated water discharge or reuse.</span
+                >
+              </div>
+              <div class="def-item dl4">
+                <span class="def-term">Filtration</span
+                ><span class="def-val"
+                  >Passing wastewater through porous media (sand, anthracite) to
+                  remove suspended particles. Slow sand filter: biological
+                  action. Rapid sand filter: physical + coagulation
+                  pre-treatment.</span
+                >
+              </div>
+              <div class="def-item dl4">
+                <span class="def-term">Sludge</span
+                ><span class="def-val"
+                  >Semi-solid residue from wastewater treatment. Primary sludge:
+                  from primary settling. Secondary sludge: from biological
+                  treatment. Requires thickening, digestion, dewatering before
+                  disposal.</span
+                >
+              </div>
+              <div class="def-item dl4">
+                <span class="def-term">Ion Exchange</span
+                ><span class="def-val"
+                  >Reversible exchange of ions between resin and solution. Used
+                  in tertiary treatment for removing heavy metals, nitrates,
+                  softening hard water. Resin regenerated with acid/base.</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="block bc4">
+          <div class="block-label">
+            <span class="dot" style="background: var(--m4)"></span>5 MARK
+            SKELETONS
+          </div>
+          <div class="block-content">
+            <div class="five-block">
+              <div class="five-title">Activated Sludge Process (ASP)</div>
+              <ul class="bullets">
+                <li>
+                  Secondary biological treatment — aerobic microorganisms break
+                  down dissolved organic matter
+                </li>
+                <li>
+                  Process: primary effluent → aeration tank (air injected,
+                  microorganisms oxidize BOD) → secondary clarifier (sludge
+                  settles) → treated effluent discharged
+                </li>
+                <li>
+                  Return sludge: settled sludge recycled back to aeration tank
+                  to maintain microbial population
+                </li>
+                <li>Removes 85–95% BOD, 85–90% SS from primary effluent</li>
+                <li>
+                  Variations: extended aeration, oxidation ditch, sequencing
+                  batch reactor (SBR)
+                </li>
+                <li>
+                  Limitation: energy-intensive (aeration costs), sensitive to
+                  toxic shock loads
+                </li>
+              </ul>
+            </div>
+            <div class="five-block">
+              <div class="five-title">Trickling Filter and Oxidation Pond</div>
+              <ul class="bullets">
+                <li>
+                  Trickling filter: bed of rocks/plastic media with biofilm of
+                  microorganisms. Wastewater trickled over top → biofilm
+                  degrades organics → effluent collected at bottom
+                </li>
+                <li>
+                  Low energy, simple operation — suitable for small towns and
+                  developing areas
+                </li>
+                <li>
+                  Oxidation pond: large shallow basin where sunlight, algae, and
+                  bacteria treat wastewater
+                </li>
+                <li>
+                  Algae produce O₂ by photosynthesis → bacteria use O₂ to
+                  degrade organics → algae use CO₂ and nutrients released
+                </li>
+                <li>
+                  Very low cost, no energy input, long retention time (20–30
+                  days), suitable for rural/tropical areas
+                </li>
+              </ul>
+            </div>
+            <div class="five-block">
+              <div class="five-title">Septic Tank and Imhoff Tank</div>
+              <ul class="bullets">
+                <li>
+                  Septic tank: underground primary treatment for individual
+                  buildings/small communities. Wastewater held 1–3 days — solids
+                  settle (sludge), scum floats, clarified effluent discharged to
+                  drain field
+                </li>
+                <li>
+                  Anaerobic digestion occurs in septic tank — reduces sludge
+                  volume. Desludged every 1–3 years
+                </li>
+                <li>
+                  Imhoff tank: two-compartment design — upper settling
+                  compartment + lower digestion compartment. Sludge falls
+                  through slot to digestion zone
+                </li>
+                <li>
+                  Advantage of Imhoff: no sludge recirculation pump needed,
+                  digestion and settling in single unit
+                </li>
+                <li>
+                  Both used in small communities — no energy needed, simple
+                  operation
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="block bc4">
+          <div class="block-label">
+            <span class="dot" style="background: var(--m4)"></span>10 MARK
+            SKELETONS — SECTION 3
+          </div>
+          <div class="block-content">
+            <div class="topic-card">
+              <div class="topic-title">
+                <span class="star">★</span> Complete Wastewater Treatment
+                Process
+                <span class="likely tc4"
+                  >(MOST LIKELY — covers everything)</span
+                >
+              </div>
+              <div class="four-grid">
+                <div class="pt pt-what">
+                  <div class="pt-label">WHAT + OBJECTIVES</div>
+                  Wastewater treatment = removing physical, chemical, biological
+                  pollutants from wastewater to acceptable levels before
+                  discharge. Objectives: protect public health, prevent water
+                  body pollution, enable water reuse, meet regulatory standards
+                  (BOD &lt;30 mg/L, SS &lt;30 mg/L for discharge).
+                </div>
+                <div class="pt pt-how">
+                  <div class="pt-label">PRELIMINARY + PRIMARY</div>
+                  Preliminary: Bar screens remove large objects (rags, plastic).
+                  Fine screens remove smaller debris. Grit chambers (aerated or
+                  plain) settle sand, gravel, eggshells — protects pumps.
+                  Primary: Sedimentation tank settles 60% SS, 30% BOD by
+                  gravity. Coagulation-flocculation with alum removes colloidal
+                  particles. Primary sludge removed to sludge processing.
+                </div>
+                <div class="pt pt-why">
+                  <div class="pt-label">SECONDARY + TERTIARY</div>
+                  Secondary (biological): Activated Sludge Process — aerobic
+                  bacteria reduce BOD 85–95%. Or Trickling Filter — biofilm on
+                  media. Or UASB — anaerobic, generates biogas. Or Oxidation
+                  Pond — low-cost natural treatment. Tertiary (advanced):
+                  Adsorption (activated carbon for trace organics), RO (membrane
+                  removes dissolved salts, heavy metals), Ion exchange (removes
+                  specific ions), UV disinfection (kills pathogens without
+                  chemicals).
+                </div>
+                <div class="pt pt-ex">
+                  <div class="pt-label">SLUDGE + CONCLUSION</div>
+                  Sludge handling: thickening (gravity) → anaerobic digestion
+                  (reduces volume, generates biogas) → dewatering (filter
+                  press/centrifuge) → disposal (land application as fertilizer,
+                  incineration, landfill). Operation and maintenance: daily
+                  BOD/SS monitoring, DO monitoring in ASP, sludge blanket level
+                  checks. Conclusion: multi-stage treatment is essential — no
+                  single process removes all pollutants. Each stage addresses
+                  specific pollutant type for comprehensive water quality
+                  improvement.
+                </div>
+              </div>
+            </div>
+            <div class="topic-card">
+              <div class="topic-title">
+                <span class="star">★</span> Tertiary Treatment Methods in Detail
+                <span class="likely tc4">(VERY LIKELY)</span>
+              </div>
+              <div class="four-grid">
+                <div class="pt pt-what">
+                  <div class="pt-label">WHAT</div>
+                  Tertiary treatment = advanced treatment after secondary to
+                  remove residual pollutants not removed by primary/secondary.
+                  Required when: effluent to be reused, discharged to sensitive
+                  water body, heavy metals or specific nutrients must be
+                  removed. Also called advanced wastewater treatment.
+                </div>
+                <div class="pt pt-how">
+                  <div class="pt-label">METHODS IN DETAIL</div>
+                  Adsorption: activated carbon (GAC or PAC) — removes trace
+                  organics, color, odor, residual BOD. Regenerated by heat. Ion
+                  Exchange: resin beads exchange ions — removes heavy metals
+                  (Cr, Pb, Cd), nitrates, hardness. Cation resins remove
+                  positive ions, anion resins remove negative. Reverse Osmosis:
+                  semi-permeable membrane under pressure — removes dissolved
+                  salts, viruses, bacteria, heavy metals. Produces high-quality
+                  permeate. Electrolysis: electric current causes precipitation
+                  of heavy metals at electrodes.
+                </div>
+                <div class="pt pt-why">
+                  <div class="pt-label">COMPARISON</div>
+                  <table class="ctable">
+                    <tr>
+                      <th>Method</th>
+                      <th>Removes</th>
+                      <th>Cost</th>
+                    </tr>
+                    <tr>
+                      <td>Adsorption</td>
+                      <td>Organics, color</td>
+                      <td>Medium</td>
+                    </tr>
+                    <tr>
+                      <td>Ion Exchange</td>
+                      <td>Heavy metals, ions</td>
+                      <td>High</td>
+                    </tr>
+                    <tr>
+                      <td>RO</td>
+                      <td>Everything dissolved</td>
+                      <td>Very High</td>
+                    </tr>
+                    <tr>
+                      <td>Electrolysis</td>
+                      <td>Heavy metals</td>
+                      <td>High</td>
+                    </tr>
+                  </table>
+                </div>
+                <div class="pt pt-ex">
+                  <div class="pt-label">APPLICATIONS + CONCLUSION</div>
+                  Activated carbon used in drinking water treatment plants to
+                  remove taste/odor compounds. RO used in ZLD (Zero Liquid
+                  Discharge) industrial systems — pharma, textiles. Ion exchange
+                  in semiconductor manufacturing where ultrapure water required.
+                  Conclusion: choice of tertiary treatment depends on target
+                  pollutant, required quality standard, and cost constraints.
+                  Often multiple methods combined for complete treatment.
+                </div>
+              </div>
+            </div>
+            <div class="topic-card">
+              <div class="topic-title">
+                <span class="star">★</span> Biological Methods — ASP, Trickling
+                Filter, UASB, Oxidation Pond
+              </div>
+              <div class="four-grid">
+                <div class="pt pt-what">
+                  <div class="pt-label">WHAT</div>
+                  Biological secondary treatment uses microorganisms (bacteria,
+                  algae) to break down dissolved organic matter. Two types:
+                  aerobic (requires oxygen) and anaerobic (no oxygen). Selection
+                  depends on BOD load, energy availability, land, climate.
+                </div>
+                <div class="pt pt-how">
+                  <div class="pt-label">AEROBIC PROCESSES</div>
+                  ASP: suspended growth, aeration tank + secondary clarifier,
+                  return sludge. Removes 85–95% BOD. Energy-intensive. Trickling
+                  Filter: attached growth on media, low energy, less control.
+                  Oxidation Pond: natural sunlight + algae + bacteria, very low
+                  cost, large land area, long retention time (20–30 days). Best
+                  for tropical climates.
+                </div>
+                <div class="pt pt-why">
+                  <div class="pt-label">ANAEROBIC — UASB</div>
+                  Up-flow Anaerobic Sludge Blanket Reactor: wastewater flows
+                  upward through sludge blanket of anaerobic bacteria. Produces
+                  biogas (methane 60–70%) as energy byproduct. Low sludge
+                  production. Suitable for high-strength industrial wastewater
+                  (distillery, food processing). Disadvantage: longer startup,
+                  sensitive to toxic compounds, doesn't achieve low BOD levels
+                  alone — needs aerobic polishing.
+                </div>
+                <div class="pt pt-ex">
+                  <div class="pt-label">COMPARISON + EXAMPLE</div>
+                  <table class="ctable">
+                    <tr>
+                      <th>Process</th>
+                      <th>Type</th>
+                      <th>BOD Removal</th>
+                      <th>Energy</th>
+                    </tr>
+                    <tr>
+                      <td>ASP</td>
+                      <td>Aerobic</td>
+                      <td>85–95%</td>
+                      <td>High</td>
+                    </tr>
+                    <tr>
+                      <td>Trickling Filter</td>
+                      <td>Aerobic</td>
+                      <td>70–85%</td>
+                      <td>Low</td>
+                    </tr>
+                    <tr>
+                      <td>Oxidation Pond</td>
+                      <td>Aerobic</td>
+                      <td>70–90%</td>
+                      <td>None</td>
+                    </tr>
+                    <tr>
+                      <td>UASB</td>
+                      <td>Anaerobic</td>
+                      <td>70–85%</td>
+                      <td>None+biogas</td>
+                    </tr>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MOD 5 -->
+    <div class="mod-section bc5">
+      <div class="mod-header" style="background: #140806">
+        <span class="mod-number bg5" style="color: #fff">05</span>
+        <div class="mod-info">
+          <div class="mod-title tc5">
+            Energy Resources &amp; Environmental Management
+          </div>
+          <div class="mod-meta">
+            L1, L2, L3, L4 · SECTION 3 TARGET · renewable vs non-renewable + EIA
+          </div>
+        </div>
+        <div class="mod-tags">
+          <span class="tag" style="color: var(--m5); border-color: var(--m5)"
+            >2M</span
+          >
+          <span class="tag" style="color: var(--m5); border-color: var(--m5)"
+            >5M</span
+          >
+          <span class="tag" style="color: var(--m5); border-color: var(--m5)"
+            >10M ✓</span
+          >
+        </div>
+      </div>
+      <div class="mod-body">
+        <div class="block bc5">
+          <div class="block-label">
+            <span class="dot" style="background: var(--m5)"></span>2 MARK
+            DEFINITIONS
+          </div>
+          <div class="block-content">
+            <div class="def-grid">
+              <div class="def-item dl5">
+                <span class="def-term">Renewable Energy</span
+                ><span class="def-val"
+                  >Energy from naturally replenishing sources — solar, wind,
+                  geothermal, tidal, biomass, ocean, MHD. Inexhaustible, low/no
+                  emissions. Also called non-conventional sources.</span
+                >
+              </div>
+              <div class="def-item dl5">
+                <span class="def-term">Geothermal Energy</span
+                ><span class="def-val"
+                  >Heat from Earth's interior. Steam/hot water from geothermal
+                  reservoirs drives turbines. Available 24/7 (base load), low
+                  emissions. Limited to geologically active regions. India: Puga
+                  Valley (J&K).</span
+                >
+              </div>
+              <div class="def-item dl5">
+                <span class="def-term">Sustainable Development</span
+                ><span class="def-val"
+                  >Development that meets present needs without compromising
+                  future generations' ability to meet their needs. (Brundtland
+                  Commission, 1987). Balances economic growth, social equity,
+                  environmental protection.</span
+                >
+              </div>
+              <div class="def-item dl5">
+                <span class="def-term">Tidal Energy</span
+                ><span class="def-val"
+                  >Energy from rise and fall of ocean tides. Tidal barrages trap
+                  water at high tide, release through turbines at low tide.
+                  Predictable, no emissions, high installation cost. Potential
+                  in Gulf of Khambhat, India.</span
+                >
+              </div>
+              <div class="def-item dl5">
+                <span class="def-term">Fossil Fuels</span
+                ><span class="def-val"
+                  >Non-renewable energy sources formed from ancient organic
+                  matter: coal, petroleum, natural gas. High energy density but
+                  finite, cause air pollution, GHG emissions (CO₂, CH₄, NOₓ),
+                  climate change.</span
+                >
+              </div>
+              <div class="def-item dl5">
+                <span class="def-term">Environmental Audit</span
+                ><span class="def-val"
+                  >Systematic evaluation of organization's environmental
+                  performance against standards. Identifies compliance gaps,
+                  waste reduction opportunities. Mandatory for industries under
+                  ISO 14001 EMS.</span
+                >
+              </div>
+              <div class="def-item dl5">
+                <span class="def-term">EIA</span
+                ><span class="def-val"
+                  >Environmental Impact Assessment — systematic process to
+                  evaluate environmental consequences of proposed project before
+                  approval. Required under EIA Notification 2006 in India for
+                  major industries, infrastructure projects.</span
+                >
+              </div>
+              <div class="def-item dl5">
+                <span class="def-term">MHD Power Generation</span
+                ><span class="def-val"
+                  >Magnetohydrodynamic — hot ionized gas (plasma) forced through
+                  magnetic field generates electricity directly. No moving
+                  parts, high efficiency. Still experimental — not commercially
+                  viable yet.</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="block bc5">
+          <div class="block-label">
+            <span class="dot" style="background: var(--m5)"></span>5 MARK
+            SKELETONS
+          </div>
+          <div class="block-content">
+            <div class="five-block">
+              <div class="five-title">Renewable Energy Sources — All Types</div>
+              <ul class="bullets">
+                <li>
+                  Solar: PV cells convert sunlight → electricity. Solar thermal
+                  heats water. India: 750 GW potential, largest solar park
+                  Bhadla Rajasthan (2.7 GW)
+                </li>
+                <li>
+                  Wind: turbines convert kinetic energy of wind → electricity.
+                  India: Tamil Nadu, Gujarat, Rajasthan. Offshore wind potential
+                  in coastal states
+                </li>
+                <li>
+                  Geothermal: Earth's heat → steam → turbine. Base load power,
+                  24/7 availability. Limited geographic availability
+                </li>
+                <li>
+                  Tidal: ocean tides drive turbines. Predictable, no fuel cost.
+                  High capital cost. Suitable at Gulf of Khambhat, India
+                </li>
+                <li>
+                  Biomass/Biogas: organic matter (agri waste, MSW, animal dung)
+                  → anaerobic digestion → methane → electricity. India: 25 GW
+                  biopower potential
+                </li>
+                <li>
+                  Ocean Thermal Energy Conversion (OTEC): temperature difference
+                  between surface and deep ocean water drives Rankine cycle.
+                  Suitable for tropical coastal areas
+                </li>
+              </ul>
+            </div>
+            <div class="five-block">
+              <div class="five-title">
+                Environmental Impact Assessment (EIA) Process
+              </div>
+              <ul class="bullets">
+                <li>
+                  Screening: determine if project requires EIA — based on type
+                  and scale (Schedule A = always required, Schedule B =
+                  case-by-case)
+                </li>
+                <li>
+                  Scoping: identify key environmental issues to be assessed —
+                  baseline data collection for air, water, soil, ecology,
+                  socioeconomic
+                </li>
+                <li>
+                  Impact prediction: predict magnitude and significance of
+                  impacts using modeling, expert judgment, checklists
+                </li>
+                <li>
+                  Mitigation: propose measures to avoid, minimize, or compensate
+                  for negative impacts — Environmental Management Plan (EMP)
+                </li>
+                <li>
+                  Public consultation: mandatory under Indian EIA 2006 — public
+                  hearing for Schedule A projects, addresses local community
+                  concerns
+                </li>
+                <li>
+                  Decision making: Expert Appraisal Committee (EAC) reviews
+                  report → MoEFCC grants/rejects Environmental Clearance (EC)
+                </li>
+              </ul>
+            </div>
+            <div class="five-block">
+              <div class="five-title">
+                ISO 9000 and ISO 14000 in Environmental Management
+              </div>
+              <ul class="bullets">
+                <li>
+                  ISO 9000: Quality Management System — ensures
+                  products/services meet customer and regulatory requirements.
+                  Focuses on process consistency
+                </li>
+                <li>
+                  ISO 14001 (part of ISO 14000 series): Environmental Management
+                  System (EMS) standard — framework for organizations to manage
+                  environmental responsibilities
+                </li>
+                <li>
+                  ISO 14001 elements: environmental policy → planning (aspects,
+                  objectives) → implementation (training, controls) → checking
+                  (audits, monitoring) → management review → continual
+                  improvement (PDCA cycle)
+                </li>
+                <li>
+                  Benefits: reduces environmental impact, ensures regulatory
+                  compliance, improves resource efficiency, enhances corporate
+                  reputation
+                </li>
+                <li>
+                  Linkage: organizations often integrate ISO 9001 (quality) +
+                  ISO 14001 (environment) + ISO 45001 (safety) into Integrated
+                  Management System (IMS)
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="block bc5">
+          <div class="block-label">
+            <span class="dot" style="background: var(--m5)"></span>10 MARK
+            SKELETONS — SECTION 3
+          </div>
+          <div class="block-content">
+            <div class="topic-card">
+              <div class="topic-title">
+                <span class="star">★</span> Renewable and Non-Renewable Energy
+                Resources in Detail
+                <span class="likely tc5">(MOST LIKELY)</span>
+              </div>
+              <div class="four-grid">
+                <div class="pt pt-what">
+                  <div class="pt-label">WHAT</div>
+                  Energy resources classified as: Renewable (non-conventional) —
+                  naturally replenishing, low environmental impact: solar, wind,
+                  geothermal, tidal, biomass, ocean, MHD. Non-renewable
+                  (conventional) — finite, formed over millions of years, high
+                  environmental impact: coal, petroleum, natural gas, nuclear.
+                  World currently 80% dependent on non-renewables.
+                </div>
+                <div class="pt pt-how">
+                  <div class="pt-label">RENEWABLE SOURCES DETAIL</div>
+                  Solar: PV + solar thermal. Wind: horizontal/vertical axis
+                  turbines — ideal above 6 m/s wind speed. Geothermal: dry
+                  steam, flash steam, binary cycle plants. Tidal: barrage, tidal
+                  stream, dynamic tidal power. Biomass: direct combustion,
+                  gasification, anaerobic digestion. Ocean: OTEC, wave energy
+                  converters. MHD: plasma in magnetic field — experimental.
+                  India target: 500 GW renewable by 2030.
+                </div>
+                <div class="pt pt-why">
+                  <div class="pt-label">NON-RENEWABLES + IMPACTS</div>
+                  Thermal (coal): most polluting — SO₂, NOₓ, particulate matter,
+                  CO₂, fly ash disposal problem. Nuclear: uranium fission — no
+                  GHG during operation but radioactive waste storage challenge
+                  for 10,000+ years. Hydroelectric: clean but displacement of
+                  communities, ecosystem disruption, methane from reservoirs.
+                  Fossil fuels: petroleum refining → VOC emissions, oil spills
+                  marine pollution. All non-renewables contribute to climate
+                  change.
+                </div>
+                <div class="pt pt-ex">
+                  <div class="pt-label">COMPARISON + INDIA CONTEXT</div>
+                  <table class="ctable">
+                    <tr>
+                      <th>Source</th>
+                      <th>Type</th>
+                      <th>India Potential</th>
+                      <th>Main Impact</th>
+                    </tr>
+                    <tr>
+                      <td>Solar</td>
+                      <td>Renewable</td>
+                      <td>750 GW</td>
+                      <td>Land use</td>
+                    </tr>
+                    <tr>
+                      <td>Wind</td>
+                      <td>Renewable</td>
+                      <td>302 GW</td>
+                      <td>Bird strikes</td>
+                    </tr>
+                    <tr>
+                      <td>Coal</td>
+                      <td>Non-renewable</td>
+                      <td>—</td>
+                      <td>Air pollution, GHG</td>
+                    </tr>
+                    <tr>
+                      <td>Nuclear</td>
+                      <td>Non-renewable</td>
+                      <td>—</td>
+                      <td>Radioactive waste</td>
+                    </tr>
+                  </table>
+                </div>
+              </div>
+            </div>
+            <div class="topic-card">
+              <div class="topic-title">
+                <span class="star">★</span> Environmental Impact Assessment —
+                Full Process <span class="likely tc5">(VERY LIKELY)</span>
+              </div>
+              <div class="four-grid">
+                <div class="pt pt-what">
+                  <div class="pt-label">WHAT + NEED</div>
+                  EIA = systematic process to identify, predict, evaluate, and
+                  mitigate environmental impacts of proposed development
+                  projects before they are approved. Mandated in India under EIA
+                  Notification 2006 (MoEFCC). Purpose: ensure sustainable
+                  development, protect environment, involve public in
+                  decision-making, provide information to decision-makers.
+                </div>
+                <div class="pt pt-how">
+                  <div class="pt-label">PROCESS STAGES</div>
+                  1. Screening: is EIA required? → 2. Scoping: what aspects to
+                  study? Baseline data collection (air quality, water, soil,
+                  biodiversity, socioeconomic) → 3. Impact Prediction:
+                  magnitude, duration, significance of each impact → 4.
+                  Mitigation: Environmental Management Plan → 5. EIA Report
+                  preparation → 6. Public Consultation: public hearing for
+                  affected communities → 7. Expert Appraisal: EAC review → 8.
+                  Decision: Environmental Clearance by MoEFCC/SEIAA → 9.
+                  Monitoring: post-clearance compliance.
+                </div>
+                <div class="pt pt-why">
+                  <div class="pt-label">ENVIRONMENTAL AUDIT + ISO 14001</div>
+                  Environmental Audit: periodic systematic check of compliance
+                  with EC conditions and environmental regulations. Types:
+                  compliance audit (legal), management audit (EMS
+                  effectiveness), waste audit (resource efficiency). ISO 14001
+                  EMS: Plan (environmental policy, objectives) → Do (implement
+                  controls, training) → Check (internal audit, monitoring) → Act
+                  (management review, improve). Integrated with EIA outcomes to
+                  ensure continuous environmental performance improvement.
+                </div>
+                <div class="pt pt-ex">
+                  <div class="pt-label">LAWS + EXAMPLE + CONCLUSION</div>
+                  Constitutional provisions: Article 48A (state shall protect
+                  environment), Article 51A(g) (citizen duty to protect nature).
+                  Key Acts: Environment Protection Act 1986, Water Act 1974, Air
+                  Act 1981, Wildlife Protection Act 1972, Forest Act. Example:
+                  Vedanta bauxite mining in Niyamgiri Hills — MoEFCC rejected
+                  clearance after EIA revealed impact on tribal community and
+                  biodiversity — demonstrates EIA's role in protecting
+                  vulnerable ecosystems. Conclusion: EIA is the gateway for
+                  sustainable development — balances economic growth with
+                  environmental protection through evidence-based
+                  decision-making.
+                </div>
+              </div>
+            </div>
+            <div class="topic-card">
+              <div class="topic-title">
+                <span class="star">★</span> Conservation and Management of
+                Natural Resources
+              </div>
+              <div class="four-grid">
+                <div class="pt pt-what">
+                  <div class="pt-label">WHAT</div>
+                  Natural resources = materials from nature used by humans:
+                  renewable (forests, water, solar, wind) and non-renewable
+                  (minerals, fossil fuels). Conservation = wise use to prevent
+                  depletion and degradation. Management = planned, sustainable
+                  utilization for present and future generations. Critical as
+                  population growth increases resource demand.
+                </div>
+                <div class="pt pt-how">
+                  <div class="pt-label">CONSERVATION STRATEGIES</div>
+                  Energy: energy efficiency standards, renewable transition,
+                  demand-side management. Water: rainwater harvesting,
+                  wastewater recycling, drip irrigation, watershed management.
+                  Forest: sustainable forestry, social forestry, joint forest
+                  management, afforestation. Mineral: recycling and substitution
+                  to reduce extraction. Biodiversity: protected areas (national
+                  parks, sanctuaries), ex-situ conservation (gene banks, zoos).
+                </div>
+                <div class="pt pt-why">
+                  <div class="pt-label">SUSTAINABLE DEVELOPMENT LINKAGE</div>
+                  SD Goals: economic development + social equity + environmental
+                  sustainability simultaneously. India's approach: National
+                  Action Plan on Climate Change (NAPCC) — 8 missions including
+                  solar, water, green India. Coastal Zone Regulation (CZR)
+                  Notification: restricts development within 500m of high tide
+                  line to protect coastal ecosystems and fisheries. Convention
+                  on Biological Diversity: 193 countries committed to
+                  biodiversity conservation, sustainable use, fair benefit
+                  sharing.
+                </div>
+                <div class="pt pt-ex">
+                  <div class="pt-label">CASE EXAMPLES + CONCLUSION</div>
+                  Chipko Movement: villagers hugged trees to prevent logging —
+                  led to forest conservation policy. Narmada Bachao Andolan:
+                  highlighted displacement from large dam projects — changed
+                  resettlement policy. Bishnoi community: tradition of
+                  protecting trees and animals for 500+ years — original
+                  conservationists. Conclusion: sustainable natural resource
+                  management requires integration of conservation science,
+                  community participation, policy frameworks, and international
+                  cooperation — no single approach is sufficient.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MOD 6 -->
+    <div class="mod-section bc6">
+      <div class="mod-header" style="background: #0e0814">
+        <span class="mod-number bg6" style="color: #000">06</span>
+        <div class="mod-info">
+          <div class="mod-title tc6">
+            Environmental Policies and Regulations
+          </div>
+          <div class="mod-meta">
+            L1, L2, L3 · Short module · definitions + 2 five-mark skeletons
+          </div>
+        </div>
+        <div class="mod-tags">
+          <span class="tag" style="color: var(--m6); border-color: var(--m6)"
+            >2M</span
+          >
+          <span class="tag" style="color: var(--m6); border-color: var(--m6)"
+            >5M backup</span
+          >
+        </div>
+      </div>
+      <div class="mod-body">
+        <div class="block bc6">
+          <div class="block-label">
+            <span class="dot" style="background: var(--m6)"></span>2 MARK
+            DEFINITIONS
+          </div>
+          <div class="block-content">
+            <div class="def-grid">
+              <div class="def-item dl6">
+                <span class="def-term">Environmental Policy</span
+                ><span class="def-val"
+                  >Statement of organization's or government's commitment and
+                  principles for managing environmental responsibilities. Drives
+                  all environmental programs, regulations, and management
+                  decisions.</span
+                >
+              </div>
+              <div class="def-item dl6">
+                <span class="def-term">Biodiversity Convention (CBD)</span
+                ><span class="def-val"
+                  >International treaty (1992, Rio Earth Summit) with 193
+                  parties. Three objectives: conservation of biodiversity,
+                  sustainable use of its components, fair sharing of benefits
+                  from genetic resources.</span
+                >
+              </div>
+              <div class="def-item dl6">
+                <span class="def-term">Environmental Regulation</span
+                ><span class="def-val"
+                  >Legal rules and standards set by government to protect
+                  environment. Examples in India: Environment Protection Act
+                  1986, Water Act 1974, Air Act 1981. Enforced by CPCB and
+                  SPCBs.</span
+                >
+              </div>
+              <div class="def-item dl6">
+                <span class="def-term">Environmental Movement</span
+                ><span class="def-val"
+                  >Collective efforts by civil society to protect environment.
+                  India examples: Chipko Movement (1973, forests), Silent Valley
+                  agitation (1970s, Western Ghats), Narmada Bachao Andolan
+                  (1985, large dams).</span
+                >
+              </div>
+              <div class="def-item dl6">
+                <span class="def-term">International Treaty</span
+                ><span class="def-val"
+                  >Legally binding agreement between nations. Key environmental
+                  treaties: Kyoto Protocol (GHG reduction), Montreal Protocol
+                  (ozone protection), Paris Agreement (climate change), Basel
+                  Convention (hazardous waste).</span
+                >
+              </div>
+              <div class="def-item dl6">
+                <span class="def-term">Environmental Acts in India</span
+                ><span class="def-val"
+                  >Two key acts: (1) Environment Protection Act 1986 — umbrella
+                  legislation, empowers government to take all measures for
+                  environmental protection. (2) Water Prevention and Control of
+                  Pollution Act 1974 — established CPCB and SPCBs.</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="block bc6">
+          <div class="block-label">
+            <span class="dot" style="background: var(--m6)"></span>5 MARK
+            SKELETONS — IN CASE IT COMES
+          </div>
+          <div class="block-content">
+            <div class="five-block">
+              <div class="five-title">Environmental Laws in India</div>
+              <ul class="bullets">
+                <li>
+                  Environment Protection Act 1986: umbrella act — empowers
+                  central govt to set standards, regulate industries, close
+                  polluting units
+                </li>
+                <li>
+                  Water Act 1974: established CPCB at national level and SPCBs
+                  at state level. Sets effluent discharge standards
+                </li>
+                <li>
+                  Air Act 1981: controls air pollution from industries and
+                  vehicles. Requires consent from SPCB to operate polluting
+                  industry
+                </li>
+                <li>
+                  Wildlife Protection Act 1972: protects flora and fauna,
+                  establishes national parks and sanctuaries
+                </li>
+                <li>
+                  Forest Conservation Act 1980: restricts diversion of forest
+                  land for non-forest purposes without central govt approval
+                </li>
+                <li>
+                  Constitutional basis: Article 48A (DPSP — state shall protect
+                  environment), Article 51A(g) — fundamental duty to protect
+                  nature
+                </li>
+              </ul>
+            </div>
+            <div class="five-block">
+              <div class="five-title">International Environmental Treaties</div>
+              <ul class="bullets">
+                <li>
+                  Montreal Protocol (1987): phase-out of ozone-depleting
+                  substances (CFCs, HCFCs, halons). Most successful
+                  environmental treaty — ozone layer slowly recovering
+                </li>
+                <li>
+                  Kyoto Protocol (1997): binding GHG reduction targets for
+                  developed nations (Annex I countries). India exempt as
+                  developing nation
+                </li>
+                <li>
+                  Paris Agreement (2015): all countries submit Nationally
+                  Determined Contributions (NDCs) for GHG reduction. India: 45%
+                  emission intensity reduction by 2030
+                </li>
+                <li>
+                  Basel Convention (1989): controls transboundary movement of
+                  hazardous waste — prevents developed nations dumping waste in
+                  developing countries
+                </li>
+                <li>
+                  Convention on Biological Diversity (1992): conservation,
+                  sustainable use, benefit sharing of genetic resources. Nagoya
+                  Protocol (2010) added access and benefit-sharing rules
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div class="footer-title">That's a wrap. Go crush it. 🎓</div>
+      <div class="footer-sub">
+        Section 3 → Mod 3 + Mod 4 + Mod 5 &nbsp;·&nbsp; Numericals → just plug
+        and solve &nbsp;·&nbsp; Section 1 → one def per mod
+      </div>
+      <div
+        style="
+          color: var(--muted);
+          font-size: 10px;
+          font-family: &quot;IBM Plex Mono&quot;, monospace;
+          margin-top: 8px;
+        "
+      >
+        Last exam of engineering. You made it.
+      </div>
+    </div>
+  </body>
+</html>
